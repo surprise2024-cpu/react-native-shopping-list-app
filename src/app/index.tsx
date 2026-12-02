@@ -23,18 +23,19 @@ import ShoppingListHeader from "../components/shopping/ShoppingListHeader";
 
 import { darkColors, lightColors } from "../constants/theme";
 import {
-  addItem,
   togglePurchased,
   updateItem,
 } from "../features/shopping/shoppingSlice";
 
 import useClearPurchased from "../features/shopping/useClearPurchased";
 import useItemActions from "../features/shopping/useItemActions";
+import useSubmitItem from "../features/shopping/useSubmitItem";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import type { ShoppingItem, ShoppingItemInput } from "../types/shopping";
+import type { ShoppingItem } from "../types/shopping";
 
 export default function HomeScreen() {
   const dispatch = useAppDispatch();
+  const submitItem = useSubmitItem();
   const items = useAppSelector((state) => state.shopping.items);
 
   const isDark = useColorScheme() === "dark";
@@ -130,18 +131,8 @@ export default function HomeScreen() {
     setEditingItem(null);
   }
 
-  function handleSubmitItem(data: ShoppingItemInput) {
-    if (editingItem) {
-      dispatch(
-        updateItem({
-          id: editingItem.id,
-          updates: data,
-        }),
-      );
-    } else {
-      dispatch(addItem(data));
-    }
-
+  function handleSubmitItem(data: Parameters<typeof submitItem>[0]) {
+    submitItem(data, editingItem);
     handleCloseSheet();
   }
 
