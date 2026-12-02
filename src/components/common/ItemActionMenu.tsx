@@ -1,11 +1,11 @@
 import { Copy, Pencil, Trash2 } from "lucide-react-native";
 import {
-    Modal,
-    Pressable,
-    StyleSheet,
-    Text,
-    useWindowDimensions,
-    View,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
 } from "react-native";
 
 import type { AppColors } from "../../constants/theme";
@@ -24,7 +24,7 @@ interface ItemActionMenuProps {
   onClose: () => void;
   onEdit: () => void;
   onDuplicate: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }
 
 const MENU_WIDTH = 176;
@@ -95,6 +95,7 @@ export default function ItemActionMenu({
             style={styles.menuItem}
             onPress={() => handleAction(onEdit)}
             accessibilityRole="button"
+            accessibilityLabel="Edit item"
           >
             <Pencil size={17} color={colors.text} />
             <Text style={[styles.menuLabel, { color: colors.text }]}>Edit</Text>
@@ -104,6 +105,7 @@ export default function ItemActionMenu({
             style={styles.menuItem}
             onPress={() => handleAction(onDuplicate)}
             accessibilityRole="button"
+            accessibilityLabel="Duplicate item"
           >
             <Copy size={17} color={colors.text} />
             <Text style={[styles.menuLabel, { color: colors.text }]}>
@@ -111,18 +113,25 @@ export default function ItemActionMenu({
             </Text>
           </Pressable>
 
-          <View style={[styles.divider, { backgroundColor: colors.border }]} />
+          {onDelete && (
+            <>
+              <View
+                style={[styles.divider, { backgroundColor: colors.border }]}
+              />
 
-          <Pressable
-            style={styles.menuItem}
-            onPress={() => handleAction(onDelete)}
-            accessibilityRole="button"
-          >
-            <Trash2 size={17} color={colors.danger} />
-            <Text style={[styles.menuLabel, { color: colors.danger }]}>
-              Delete
-            </Text>
-          </Pressable>
+              <Pressable
+                style={styles.menuItem}
+                onPress={() => handleAction(onDelete)}
+                accessibilityRole="button"
+                accessibilityLabel="Delete item"
+              >
+                <Trash2 size={17} color={colors.danger} />
+                <Text style={[styles.menuLabel, { color: colors.danger }]}>
+                  Delete
+                </Text>
+              </Pressable>
+            </>
+          )}
         </View>
       </View>
     </Modal>
