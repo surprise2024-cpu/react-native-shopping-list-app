@@ -14,20 +14,22 @@ import {
 } from "react-native-safe-area-context";
 
 import AppHeader from "../components/common/AppHeader";
+import ConfirmModal from "../components/common/ConfirmModal";
 import FloatingAddButton from "../components/common/FloatingAddButton";
+import ItemActionMenu from "../components/common/ItemActionMenu";
 import AddEditItemSheet from "../components/shopping/AddEditItemSheet";
-import ShoppingItemRow from "../components/shopping/ShoppingItemRow";
+import ShoppingItemList from "../components/shopping/ShoppingItemList";
 import ShoppingListHeader from "../components/shopping/ShoppingListHeader";
 
 import { darkColors, lightColors } from "../constants/theme";
-
 import {
   addItem,
-  deleteItem,
   togglePurchased,
   updateItem,
 } from "../features/shopping/shoppingSlice";
 
+import useClearPurchased from "../features/shopping/useClearPurchased";
+import useItemActions from "../features/shopping/useItemActions";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import type { ShoppingItem, ShoppingItemInput } from "../types/shopping";
 
@@ -42,18 +44,33 @@ export default function HomeScreen() {
   const [isSheetVisible, setIsSheetVisible] = useState(false);
   const [editingItem, setEditingItem] = useState<ShoppingItem | null>(null);
 
-  // Sort items alphabetically without changing Redux state.
-  const sortedItems = useMemo(
-    () =>
-      [...items].sort((a, b) =>
-        a.name.localeCompare(b.name, undefined, {
-          sensitivity: "base",
-        }),
-      ),
-    [items],
-  );
+  const {
+    menuItem,
+    menuPosition,
+    confirmationItem,
+    openMenu,
+    closeMenu,
+    editMenuItem,
+    duplicateMenuItem,
+    requestDelete,
+    deleteMenuItem,
+    closeConfirmation: closeDeleteConfirmation,
+    confirmDelete,
+  } = useItemActions({
+    onEditItem: (item) => {
+      setEditingItem(item);
+      setIsSheetVisible(true);
+    },
+  });
 
-  // Calculate the estimated cost of all priced items.
+  const {
+    purchasedCount,
+    isConfirmationVisible: isClearConfirmationVisible,
+    requestClearPurchased,
+    closeConfirmation: closeClearConfirmation,
+    confirmClearPurchased,
+  } = useClearPurchased();
+
   const estimatedTotal = useMemo(
     () =>
       items.reduce(
@@ -65,14 +82,10 @@ export default function HomeScreen() {
     [items],
   );
 
-  function handleIncrement(id: string) {
-    const item = items.find((current) => current.id === id);
-
-    if (!item) return;
-
+  function handleIncrement(item: ShoppingItem) {
     dispatch(
       updateItem({
-        id,
+        id: item.id,
         updates: {
           name: item.name,
           quantity: item.quantity + 1,
@@ -82,31 +95,15 @@ export default function HomeScreen() {
     );
   }
 
-  function handleDecrement(id: string) {
-    const item = items.find((current) => current.id === id);
-
-    if (!item) return;
-
+  function handleDecrement(item: ShoppingItem) {
     if (item.quantity === 1) {
-      Alert.alert(
-        "Remove item?",
-        `Would you like to remove ${item.name} from your shopping list?`,
-        [
-          { text: "Cancel", style: "cancel" },
-          {
-            text: "Remove",
-            style: "destructive",
-            onPress: () => dispatch(deleteItem(id)),
-          },
-        ],
-      );
-
+      requestDelete(item);
       return;
     }
 
     dispatch(
       updateItem({
-        id,
+        id: item.id,
         updates: {
           name: item.name,
           quantity: item.quantity - 1,
@@ -148,53 +145,12 @@ export default function HomeScreen() {
     handleCloseSheet();
   }
 
-  function handleDeleteItem(item: ShoppingItem) {
-    Alert.alert(
-      "Delete item?",
-      `Are you sure you want to remove ${item.name} from your shopping list?`,
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Delete",
-          style: "destructive",
-          onPress: () => dispatch(deleteItem(item.id)),
-        },
-      ],
-    );
+  function handleCloseConfirmation() {
+    closeDeleteConfirmation();
+    closeClearConfirmation();
   }
 
-  function handleItemMenu(item: ShoppingItem) {
-    Alert.alert(item.name, "Choose an action", [
-      {
-        text: "Edit",
-        onPress: () => {
-          setEditingItem(item);
-          setIsSheetVisible(true);
-        },
-      },
-      {
-        text: "Duplicate",
-        onPress: () => {
-          dispatch(
-            addItem({
-              name: item.name,
-              quantity: item.quantity,
-              unitPrice: item.unitPrice,
-            }),
-          );
-        },
-      },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: () => handleDeleteItem(item),
-      },
-      {
-        text: "Cancel",
-        style: "cancel",
-      },
-    ]);
-  }
+  const isClearConfirmation = isClearConfirmationVisible;
 
   return (
     <SafeAreaView
@@ -213,9 +169,11 @@ export default function HomeScreen() {
           colors={colors}
           estimatedTotal={estimatedTotal}
           itemCount={items.length}
+          purchasedCount={purchasedCount}
+          onClearPurchased={requestClearPurchased}
         />
 
-        {sortedItems.length === 0 ? (
+        {items.length === 0 ? (
           <View style={styles.emptyState}>
             <Text style={[styles.emptyTitle, { color: colors.text }]}>
               Your list is empty
@@ -239,26 +197,14 @@ export default function HomeScreen() {
             </Pressable>
           </View>
         ) : (
-          <View style={styles.itemList}>
-            {sortedItems.map((item) => (
-              <View
-                key={item.id}
-                style={[
-                  styles.itemContainer,
-                  { borderBottomColor: colors.border },
-                ]}
-              >
-                <ShoppingItemRow
-                  item={item}
-                  colors={colors}
-                  onToggle={() => dispatch(togglePurchased(item.id))}
-                  onIncrement={() => handleIncrement(item.id)}
-                  onDecrement={() => handleDecrement(item.id)}
-                  onMenuPress={() => handleItemMenu(item)}
-                />
-              </View>
-            ))}
-          </View>
+          <ShoppingItemList
+            items={items}
+            colors={colors}
+            onToggle={(item) => dispatch(togglePurchased(item.id))}
+            onIncrement={handleIncrement}
+            onDecrement={handleDecrement}
+            onMenuPress={openMenu}
+          />
         )}
       </ScrollView>
 
@@ -277,6 +223,33 @@ export default function HomeScreen() {
         initialItem={editingItem}
         onClose={handleCloseSheet}
         onSubmit={handleSubmitItem}
+      />
+
+      <ItemActionMenu
+        visible={menuItem !== null && menuPosition !== null}
+        position={menuPosition}
+        colors={colors}
+        onClose={closeMenu}
+        onEdit={editMenuItem}
+        onDuplicate={duplicateMenuItem}
+        onDelete={deleteMenuItem}
+      />
+
+      <ConfirmModal
+        visible={confirmationItem !== null || isClearConfirmationVisible}
+        colors={colors}
+        title={isClearConfirmation ? "Clear purchased items?" : "Remove item?"}
+        description={
+          isClearConfirmation
+            ? `Remove all ${purchasedCount} purchased items from your shopping list?`
+            : confirmationItem
+              ? `Would you like to remove ${confirmationItem.name} from your shopping list?`
+              : ""
+        }
+        confirmLabel={isClearConfirmation ? "Clear items" : "Remove"}
+        destructive
+        onClose={handleCloseConfirmation}
+        onConfirm={isClearConfirmation ? confirmClearPurchased : confirmDelete}
       />
     </SafeAreaView>
   );
@@ -318,12 +291,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginTop: 8,
     textDecorationLine: "underline",
-  },
-  itemList: {
-    gap: 0,
-  },
-  itemContainer: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   floatingButton: {
     position: "absolute",
