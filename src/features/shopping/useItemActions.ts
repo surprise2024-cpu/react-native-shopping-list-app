@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { MenuPosition } from "../../components/common/ItemActionMenu";
 import { useAppDispatch } from "../../store/hooks";
 import type { ShoppingItem } from "../../types/shopping";
+import { showToast } from "../../utils/toast";
 import { addItem, deleteItem } from "./shoppingSlice";
 
 interface UseItemActionsProps {
@@ -47,6 +48,7 @@ export default function useItemActions({ onEditItem }: UseItemActionsProps) {
       }),
     );
 
+    showToast("success", "Item duplicated", `${menuItem.name} was duplicated.`);
     closeMenu();
   }
 
@@ -68,8 +70,16 @@ export default function useItemActions({ onEditItem }: UseItemActionsProps) {
   function confirmDelete() {
     if (!confirmationItem) return;
 
+    const itemName = confirmationItem.name;
+
     dispatch(deleteItem(confirmationItem.id));
     closeConfirmation();
+
+    showToast(
+      "delete",
+      "Item removed",
+      `${itemName} was removed from your list.`,
+    );
   }
 
   return {
