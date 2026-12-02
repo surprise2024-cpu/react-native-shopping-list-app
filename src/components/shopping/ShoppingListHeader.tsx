@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { AppColors } from "../../constants/theme";
 
@@ -6,12 +6,16 @@ interface ShoppingListHeaderProps {
   colors: AppColors;
   estimatedTotal: number;
   itemCount: number;
+  purchasedCount: number;
+  onClearPurchased: () => void;
 }
 
 export default function ShoppingListHeader({
   colors,
   estimatedTotal,
   itemCount,
+  purchasedCount,
+  onClearPurchased,
 }: ShoppingListHeaderProps) {
   return (
     <View style={styles.container}>
@@ -46,9 +50,24 @@ export default function ShoppingListHeader({
           Your items
         </Text>
 
-        <Text style={[styles.itemCount, { color: colors.secondaryText }]}>
-          {itemCount} {itemCount === 1 ? "item" : "items"}
-        </Text>
+        <View style={styles.listActions}>
+          <Text style={[styles.itemCount, { color: colors.secondaryText }]}>
+            {itemCount} {itemCount === 1 ? "item" : "items"}
+          </Text>
+
+          {purchasedCount > 0 && (
+            <Pressable
+              onPress={onClearPurchased}
+              accessibilityRole="button"
+              accessibilityLabel={`Clear ${purchasedCount} purchased items`}
+              hitSlop={8}
+            >
+              <Text style={[styles.clearAction, { color: colors.text }]}>
+                Clear purchased
+              </Text>
+            </Pressable>
+          )}
+        </View>
       </View>
     </View>
   );
@@ -90,12 +109,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 12,
   },
   listTitle: {
     fontSize: 18,
     fontWeight: "700",
   },
+  listActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
   itemCount: {
     fontSize: 12,
+  },
+  clearAction: {
+    fontSize: 12,
+    fontWeight: "600",
+    textDecorationLine: "underline",
   },
 });
