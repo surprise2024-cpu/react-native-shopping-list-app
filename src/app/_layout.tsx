@@ -3,8 +3,10 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { useColorScheme, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 import { Provider } from "react-redux";
 
+import ShoplifyToast from "../components/common/ShoplifyToast";
 import { hydrateShoppingStore, store } from "../store/store";
 
 // Prevent duplicate hydration during development.
@@ -59,6 +61,8 @@ export default function RootLayout() {
             }}
           />
         )}
+
+        <Toast config={ShoplifyToast} />
       </SafeAreaProvider>
     </Provider>
   );
