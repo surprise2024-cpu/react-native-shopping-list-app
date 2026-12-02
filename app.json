@@ -11,6 +11,7 @@
     "primaryColor": "#000000",
     "android": {
       "backgroundColor": "#FFFFFF",
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
