@@ -1,8 +1,10 @@
 import { Check, Minus, MoreHorizontal, Plus } from "lucide-react-native";
+import { useRef, type ComponentRef } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { AppColors } from "../../constants/theme";
 import type { ShoppingItem } from "../../types/shopping";
+import type { MenuPosition } from "../common/ItemActionMenu";
 
 interface ShoppingItemRowProps {
   item: ShoppingItem;
@@ -10,7 +12,7 @@ interface ShoppingItemRowProps {
   onToggle: () => void;
   onIncrement: () => void;
   onDecrement: () => void;
-  onMenuPress: () => void;
+  onMenuPress: (position: MenuPosition) => void;
 }
 
 export default function ShoppingItemRow({
@@ -21,6 +23,14 @@ export default function ShoppingItemRow({
   onDecrement,
   onMenuPress,
 }: ShoppingItemRowProps) {
+  const menuButtonRef = useRef<ComponentRef<typeof View>>(null);
+
+  function handleMenuPress() {
+    menuButtonRef.current?.measureInWindow((x, y, width, height) => {
+      onMenuPress({ x, y, width, height });
+    });
+  }
+
   return (
     <View style={styles.container}>
       <Pressable
@@ -95,15 +105,17 @@ export default function ShoppingItemRow({
         </Text>
       )}
 
-      <Pressable
-        style={styles.menuButton}
-        onPress={onMenuPress}
-        accessibilityRole="button"
-        accessibilityLabel={`More actions for ${item.name}`}
-        hitSlop={8}
-      >
-        <MoreHorizontal size={22} color={colors.secondaryText} />
-      </Pressable>
+      <View ref={menuButtonRef} collapsable={false}>
+        <Pressable
+          style={styles.menuButton}
+          onPress={handleMenuPress}
+          accessibilityRole="button"
+          accessibilityLabel={`More actions for ${item.name}`}
+          hitSlop={8}
+        >
+          <MoreHorizontal size={22} color={colors.secondaryText} />
+        </Pressable>
+      </View>
     </View>
   );
 }
