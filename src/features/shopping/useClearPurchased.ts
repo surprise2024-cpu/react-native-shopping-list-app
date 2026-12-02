@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { showToast } from "../../utils/toast";
 import { clearPurchased } from "./shoppingSlice";
 
 export default function useClearPurchased() {
@@ -23,8 +24,18 @@ export default function useClearPurchased() {
   }
 
   function confirmClearPurchased() {
+    if (purchasedCount === 0) return;
+
+    const count = purchasedCount;
+
     dispatch(clearPurchased());
     closeConfirmation();
+
+    showToast(
+      "delete",
+      "Purchased items cleared",
+      `${count} ${count === 1 ? "item was" : "items were"} removed from your list.`,
+    );
   }
 
   return {
