@@ -77,6 +77,7 @@ export default function ItemActionMenu({
           onPress={onClose}
           accessibilityRole="button"
           accessibilityLabel="Close item actions"
+          accessibilityHint="Dismisses the item actions menu"
         />
 
         <View
@@ -90,6 +91,8 @@ export default function ItemActionMenu({
               borderColor: colors.border,
             },
           ]}
+          accessibilityRole="menu"
+          accessibilityLabel="Item actions"
         >
           <Pressable
             style={styles.menuItem}
@@ -157,7 +160,7 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
   },
   menuItem: {
-    minHeight: 46,
+    minHeight: 48,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
