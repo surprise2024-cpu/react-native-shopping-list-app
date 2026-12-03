@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import {
-    Dimensions,
-    Keyboard,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  Dimensions,
+  Keyboard,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 import AddEditItemForm from "./AddEditItemForm";
@@ -159,6 +159,7 @@ export default function AddEditItemSheet({
               styles.modalCard,
               {
                 backgroundColor: colors.background,
+                borderColor: colors.border,
                 height: cardHeight,
                 maxHeight: cardHeight,
               },
@@ -229,6 +230,8 @@ const styles = StyleSheet.create({
   },
   modalCard: {
     width: "100%",
+    borderWidth: 1,
+    borderColor: "#888888",
     borderRadius: 22,
     padding: 22,
     overflow: "hidden",
