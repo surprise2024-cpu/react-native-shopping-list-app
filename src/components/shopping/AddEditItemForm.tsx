@@ -1,10 +1,10 @@
 import {
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 
 import type { AppColors } from "../../constants/theme";
@@ -66,7 +66,11 @@ export default function AddEditItemForm({
           accessibilityLabel="Item name"
         />
 
-        {errors.name ? <Text style={styles.error}>{errors.name}</Text> : null}
+        {errors.name ? (
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {errors.name}
+          </Text>
+        ) : null}
       </View>
 
       <View style={styles.field}>
@@ -86,6 +90,7 @@ export default function AddEditItemForm({
             onPress={() => onQuantityChange(-1)}
             accessibilityRole="button"
             accessibilityLabel="Decrease quantity"
+            accessibilityHint={`Current quantity: ${quantity}`}
           >
             <Text style={[styles.quantitySymbol, { color: colors.text }]}>
               −
@@ -104,6 +109,7 @@ export default function AddEditItemForm({
             onPress={() => onQuantityChange(1)}
             accessibilityRole="button"
             accessibilityLabel="Increase quantity"
+            accessibilityHint={`Current quantity: ${quantity}`}
           >
             <Text style={[styles.quantitySymbol, { color: colors.text }]}>
               +
@@ -112,7 +118,9 @@ export default function AddEditItemForm({
         </View>
 
         {errors.quantity ? (
-          <Text style={styles.error}>{errors.quantity}</Text>
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {errors.quantity}
+          </Text>
         ) : null}
       </View>
 
@@ -132,7 +140,9 @@ export default function AddEditItemForm({
         />
 
         {errors.unitPrice ? (
-          <Text style={styles.error}>{errors.unitPrice}</Text>
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {errors.unitPrice}
+          </Text>
         ) : null}
       </View>
 
@@ -140,6 +150,7 @@ export default function AddEditItemForm({
         style={[styles.submitButton, { backgroundColor: colors.primary }]}
         onPress={onSubmit}
         accessibilityRole="button"
+        accessibilityLabel={isEditing ? "Save changes" : "Add to list"}
       >
         <Text style={[styles.submitText, { color: colors.primaryText }]}>
           {isEditing ? "Save Changes" : "Add to List"}
@@ -188,6 +199,7 @@ const styles = StyleSheet.create({
   quantityButton: {
     width: 54,
     height: "100%",
+    borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -201,7 +213,8 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     height: 52,
-    borderRadius: 10,
+    borderRadius: 50,
+    overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 4,
