@@ -8,7 +8,7 @@ export const lightColors = {
   border: "#E0E0E0",
   primary: "#111111",
   primaryText: "#FFFFFF",
-  danger: "#333333",
+  danger: "#c62828",
 };
 
 export const darkColors = {
@@ -21,7 +21,7 @@ export const darkColors = {
   border: "#333333",
   primary: "#FFFFFF",
   primaryText: "#000000",
-  danger: "#DDDDDD",
+  danger: "#c62828",
 };
 
 export type AppColors = typeof lightColors;
