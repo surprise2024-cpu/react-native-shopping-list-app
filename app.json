@@ -10,6 +10,7 @@
     "backgroundColor": "#FFFFFF",
     "primaryColor": "#000000",
     "android": {
+      "package": "com.thesupremeoverlord.shoplify",
       "backgroundColor": "#FFFFFF",
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
@@ -35,6 +36,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "738c0fde-9b41-4da6-a72e-ebb5dedc4570"
+      }
     }
   }
 }
