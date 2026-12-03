@@ -19,7 +19,7 @@ import FloatingAddButton from "../components/common/FloatingAddButton";
 import ItemActionMenu from "../components/common/ItemActionMenu";
 import AddEditItemSheet from "../components/shopping/AddEditItemSheet";
 import ShoppingItemList from "../components/shopping/ShoppingItemList";
-import ShoppingListHeader from "../components/shopping/ShoppingListHeader";
+import ShoppingSummary from "../components/shopping/ShoppingSummary";
 
 import { darkColors, lightColors } from "../constants/theme";
 import {
@@ -156,7 +156,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <ShoppingListHeader
+        <ShoppingSummary
           colors={colors}
           estimatedTotal={estimatedTotal}
           itemCount={items.length}
@@ -253,13 +253,13 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 22,
     paddingTop: 12,
-    paddingBottom: 24,
+    paddingBottom: 16,
   },
   content: {
     flexGrow: 1,
     paddingHorizontal: 22,
     paddingBottom: 110,
-    gap: 24,
+    gap: 18,
   },
   emptyState: {
     flex: 1,
