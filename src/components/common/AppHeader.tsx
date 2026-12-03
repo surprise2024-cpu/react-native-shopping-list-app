@@ -1,5 +1,5 @@
 import { Settings2, ShoppingBasket } from "lucide-react-native";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { AppColors } from "../../constants/theme";
 
@@ -27,11 +27,14 @@ export default function AppHeader({ colors, onSettingsPress }: AppHeaderProps) {
         </View>
       </View>
 
-      <View
+      <Pressable
         style={[styles.settingsButton, { backgroundColor: colors.surface }]}
+        onPress={onSettingsPress}
+        accessibilityRole="button"
+        accessibilityLabel="Appearance settings"
       >
-        <Settings2 size={22} color={colors.text} onPress={onSettingsPress} />
-      </View>
+        <Settings2 size={22} color={colors.text} />
+      </Pressable>
     </View>
   );
 }
@@ -64,8 +67,8 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   settingsButton: {
-    width: 42,
-    height: 42,
+    width: 48,
+    height: 48,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
