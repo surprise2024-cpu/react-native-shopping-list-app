@@ -1,25 +1,30 @@
 import {
-    configureStore,
-    createListenerMiddleware,
-    isAnyOf,
+  configureStore,
+  createListenerMiddleware,
+  isAnyOf,
 } from "@reduxjs/toolkit";
 
 import shoppingReducer, {
-    addItem,
-    clearPurchased,
-    deleteItem,
-    setItems,
-    togglePurchased,
-    updateItem,
+  addItem,
+  clearPurchased,
+  deleteItem,
+  setItems,
+  togglePurchased,
+  updateItem,
 } from "../features/shopping/shoppingSlice";
 
 import {
-    loadShoppingItems,
-    saveShoppingItems,
+  loadShoppingItems,
+  saveShoppingItems,
 } from "../services/shoppingStorage";
 
-// Tracks whether saved shopping items have finished loading.
+import { showToast } from "../utils/toast";
+
+// Persistence stays disabled until saved items load successfully.
 let isHydrated = false;
+
+// Queue storage writes to prevent older data overwriting newer data.
+let persistenceQueue: Promise<void> = Promise.resolve();
 
 // Create middleware to save shopping changes automatically.
 const shoppingListener = createListenerMiddleware();
@@ -34,18 +39,27 @@ shoppingListener.startListening({
     setItems,
   ),
   effect: async (_action, listenerApi) => {
-    // Never save until the initial loading process is complete.
     if (!isHydrated) {
       return;
     }
 
-    const state = listenerApi.getState() as RootState;
+    const items = (listenerApi.getState() as RootState).shopping.items;
 
-    try {
-      await saveShoppingItems(state.shopping.items);
-    } catch (error) {
-      console.error("Failed to save shopping items:", error);
-    }
+    persistenceQueue = persistenceQueue.then(async () => {
+      try {
+        await saveShoppingItems(items);
+      } catch (error) {
+        console.error("Failed to save shopping items:", error);
+
+        showToast(
+          "error",
+          "Saving failed",
+          "Your changes could not be saved to device storage.",
+        );
+      }
+    });
+
+    await persistenceQueue;
   },
 });
 
@@ -58,16 +72,25 @@ export const store = configureStore({
     getDefaultMiddleware().prepend(shoppingListener.middleware),
 });
 
-// Load saved shopping items before enabling automatic saving.
-export async function hydrateShoppingStore(): Promise<void> {
+// Load saved items before enabling automatic persistence.
+export async function hydrateShoppingStore(): Promise<boolean> {
+  if (isHydrated) {
+    return true;
+  }
+
   try {
     const savedItems = await loadShoppingItems();
 
     store.dispatch(setItems(savedItems));
+
+    // Enable persistence only after loading succeeds.
+    isHydrated = true;
+
+    return true;
   } catch (error) {
     console.error("Failed to load shopping items:", error);
-  } finally {
-    isHydrated = true;
+
+    return false;
   }
 }
 
