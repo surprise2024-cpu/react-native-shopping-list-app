@@ -1,7 +1,13 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { Pressable, Text, useColorScheme, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  Text,
+  useColorScheme,
+  View,
+} from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import { Provider } from "react-redux";
@@ -70,9 +76,28 @@ export default function RootLayout() {
           <View
             style={{
               flex: 1,
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 16,
               backgroundColor,
             }}
-          />
+          >
+            <ActivityIndicator
+              size="large"
+              color={secondaryColor}
+              accessible={false}
+            />
+
+            <Text
+              style={{
+                color: secondaryColor,
+                fontSize: 14,
+              }}
+              accessibilityLiveRegion="polite"
+            >
+              Loading your shopping list...
+            </Text>
+          </View>
         ) : hasHydrationError ? (
           <View
             style={{
@@ -91,6 +116,7 @@ export default function RootLayout() {
                 textAlign: "center",
                 marginBottom: 12,
               }}
+              accessibilityRole="header"
             >
               Unable to load your shopping list
             </Text>
@@ -103,6 +129,7 @@ export default function RootLayout() {
                 lineHeight: 21,
                 marginBottom: 24,
               }}
+              accessibilityLiveRegion="assertive"
             >
               Your saved items could not be accessed. Your existing shopping
               data has been protected. Please try again.
@@ -111,6 +138,7 @@ export default function RootLayout() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Retry loading shopping list"
+              accessibilityHint="Tries loading your saved shopping list again."
               onPress={handleRetry}
               style={{
                 borderWidth: 1,
