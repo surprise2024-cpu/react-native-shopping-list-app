@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     minWidth: 100,
     minHeight: 44,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 50,
     alignItems: "center",
     justifyContent: "center",
   },
