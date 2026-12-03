@@ -34,23 +34,28 @@ export default function ShoppingItemRow({
   return (
     <View style={styles.container}>
       <Pressable
-        style={[
-          styles.checkbox,
-          {
-            borderColor: item.purchased ? colors.text : colors.border,
-            backgroundColor: item.purchased ? colors.text : "transparent",
-          },
-        ]}
+        style={styles.checkboxTouchTarget}
         onPress={onToggle}
         accessibilityRole="checkbox"
         accessibilityState={{ checked: item.purchased }}
-        accessibilityLabel={`Mark ${item.name} as ${
-          item.purchased ? "not purchased" : "purchased"
+        accessibilityLabel={`${item.name}, ${
+          item.purchased ? "purchased" : "not purchased"
         }`}
+        accessibilityHint="Double tap to change the purchase status."
       >
-        {item.purchased && (
-          <Check size={15} color={colors.background} strokeWidth={2.5} />
-        )}
+        <View
+          style={[
+            styles.checkbox,
+            {
+              borderColor: item.purchased ? colors.text : colors.border,
+              backgroundColor: item.purchased ? colors.text : "transparent",
+            },
+          ]}
+        >
+          {item.purchased && (
+            <Check size={15} color={colors.background} strokeWidth={2.5} />
+          )}
+        </View>
       </Pressable>
 
       <View style={styles.itemInfo}>
@@ -69,25 +74,38 @@ export default function ShoppingItemRow({
 
         <View style={styles.quantityControls}>
           <Pressable
-            style={[styles.quantityButton, { borderColor: colors.border }]}
+            style={styles.quantityTouchTarget}
             onPress={onDecrement}
             accessibilityRole="button"
             accessibilityLabel={`Decrease ${item.name} quantity`}
+            accessibilityHint="Reduces the quantity by one."
           >
-            <Minus size={13} color={colors.text} />
+            <View
+              style={[styles.quantityButton, { borderColor: colors.border }]}
+            >
+              <Minus size={13} color={colors.text} />
+            </View>
           </Pressable>
 
-          <Text style={[styles.quantity, { color: colors.secondaryText }]}>
+          <Text
+            style={[styles.quantity, { color: colors.secondaryText }]}
+            accessibilityLabel={`Quantity: ${item.quantity}`}
+          >
             {item.quantity}
           </Text>
 
           <Pressable
-            style={[styles.quantityButton, { borderColor: colors.border }]}
+            style={styles.quantityTouchTarget}
             onPress={onIncrement}
             accessibilityRole="button"
             accessibilityLabel={`Increase ${item.name} quantity`}
+            accessibilityHint="Increases the quantity by one."
           >
-            <Plus size={13} color={colors.text} />
+            <View
+              style={[styles.quantityButton, { borderColor: colors.border }]}
+            >
+              <Plus size={13} color={colors.text} />
+            </View>
           </Pressable>
         </View>
       </View>
@@ -100,6 +118,9 @@ export default function ShoppingItemRow({
               color: item.purchased ? colors.secondaryText : colors.text,
             },
           ]}
+          accessibilityLabel={`Total price: ${(
+            item.unitPrice * item.quantity
+          ).toFixed(2)} rand`}
         >
           R{(item.unitPrice * item.quantity).toFixed(2)}
         </Text>
@@ -111,6 +132,7 @@ export default function ShoppingItemRow({
           onPress={handleMenuPress}
           accessibilityRole="button"
           accessibilityLabel={`More actions for ${item.name}`}
+          accessibilityHint="Opens the item actions menu."
           hitSlop={8}
         >
           <MoreHorizontal size={22} color={colors.secondaryText} />
@@ -126,6 +148,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 12,
     paddingVertical: 14,
+  },
+  checkboxTouchTarget: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
   },
   checkbox: {
     width: 23,
@@ -148,7 +176,13 @@ const styles = StyleSheet.create({
   quantityControls: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 8,
+  },
+  quantityTouchTarget: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
   },
   quantityButton: {
     width: 26,
@@ -169,8 +203,8 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   menuButton: {
-    width: 28,
-    height: 36,
+    width: 44,
+    height: 44,
     alignItems: "center",
     justifyContent: "center",
   },
