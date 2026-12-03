@@ -4,6 +4,30 @@
 
 Shoplify is a React Native shopping list application built with Expo. It helps users organise shopping items, manage quantities and prices, track purchased items, and keep their shopping list saved locally between app sessions.
 
+## Screenshots
+
+The following screenshots demonstrate Shoplify's interface and main features.
+
+|                          Shopping List                           |                  Add Item                  |
+| :--------------------------------------------------------------: | :----------------------------------------: |
+|       ![Shopping List](docs/screenshots/shopping-list.png)       | ![Add Item](docs/screenshots/add-item.png) |
+| Main shopping screen with items, quantities and estimated total. |    Form for adding a new shopping item.    |
+
+|                    Edit Item                    |                      Item Actions                       |
+| :---------------------------------------------: | :-----------------------------------------------------: |
+|  ![Edit Item](docs/screenshots/edit-item.png)   | ![Item Actions](docs/screenshots/item-actions-menu.png) |
+| Update an item's name, quantity and unit price. |       Access edit, duplicate and delete actions.        |
+
+|                       Delete Confirmation                        |                       Empty Shopping List                        |
+| :--------------------------------------------------------------: | :--------------------------------------------------------------: |
+| ![Delete Confirmation](docs/screenshots/delete-confirmation.png) | ![Empty Shopping List](docs/screenshots/empty-shopping-list.png) |
+|              Confirmation before removing an item.               |        Empty state displayed when the list has no items.         |
+
+|                       Purchased Item                        |     |
+| :---------------------------------------------------------: | :-: |
+|   ![Purchased Item](docs/screenshots/purchased-item.png)    |     |
+| Mark purchased items and view the updated shopping summary. |     |
+
 ## Features
 
 - **Manage shopping items:** Add, edit and delete shopping list items.
@@ -131,6 +155,14 @@ The project passed its final verification on 3 December 2026:
 ```text
 docs/
    USER_GUIDE.md
+   screenshots/
+      shopping-list.png
+      add-item.png
+      edit-item.png
+      item-actions-menu.png
+      delete-confirmation.png
+      empty-shopping-list.png
+      purchased-item.png
 src/
    app/
       _layout.tsx
@@ -187,9 +219,9 @@ tsconfig.json
 
 ### Download APK
 
-Install Notify on your Android device using the APK from the Expo build page:
+Install Shoplify on your Android device using the APK:
 
-[Google Drive](https://drive.google.com/file/d/1IgrzxtU-epc1i8kNX34sNYzRPIbPVVu2/view?usp=sharing)
+[Download Shoplify APK](https://drive.google.com/file/d/1IgrzxtU-epc1i8kNX34sNYzRPIbPVVu2/view?usp=sharing)
 
 Open the link, download the APK and install it on your Android device.
 
