@@ -129,57 +129,71 @@ The project passed its final verification on 3 December 2026:
 ## Project Structure
 
 ```text
+docs/
+   USER_GUIDE.md
 src/
-├── app/
-│   ├── _layout.tsx
-│   └── index.tsx
-│
-├── components/
-│   ├── common/
-│   │   ├── AppHeader.tsx
-│   │   ├── ConfirmModal.tsx
-│   │   ├── FloatingAddButton.tsx
-│   │   ├── ItemActionMenu.tsx
-│   │   └── ShoplifyToast.tsx
-│   │
-│   └── shopping/
-│       ├── AddEditItemForm.tsx
-│       ├── AddEditItemSheet.tsx
-│       ├── ShoppingItemList.tsx
-│       ├── ShoppingItemRow.tsx
-│       └── ShoppingSummary.tsx
-│
-├── constants/
-│   └── theme.ts
-│
-├── features/
-│   └── shopping/
-│       ├── shoppingSlice.ts
-│       ├── shoppingSlice.test.ts
-│       ├── useClearPurchased.ts
-│       ├── useItemActions.ts
-│       └── useSubmitItem.ts
-│
-├── schemas/
-│   ├── shopping.ts
-│   └── shopping.test.ts
-│
-├── services/
-│   ├── shoppingStorage.ts
-│   ├── shoppingStorage.test.ts
-│   └── shoppingStorage.failures.test.ts
-│
-├── store/
-│   ├── hooks.ts
-│   ├── store.ts
-│   └── store.integration.test.ts
-│
-├── types/
-│   └── shopping.ts
-│
-└── utils/
-    └── toast.ts
+   app/
+      _layout.tsx
+      index.tsx
+   components/
+      common/
+         AppHeader.tsx
+         ConfirmModal.tsx
+         FloatingAddButton.tsx
+         ItemActionMenu.tsx
+         ShoplifyToast.tsx
+      shopping/
+         AddEditItemForm.tsx
+         AddEditItemSheet.tsx
+         ShoppingItemList.tsx
+         ShoppingItemRow.tsx
+         ShoppingSummary.tsx
+   constants/
+      theme.ts
+   features/
+      shopping/
+         shoppingSlice.test.ts
+         shoppingSlice.ts
+         useClearPurchased.ts
+         useItemActions.ts
+         useSubmitItem.ts
+   schemas/
+      shopping.test.ts
+      shopping.ts
+   services/
+      shoppingStorage.failures.test.ts
+      shoppingStorage.test.ts
+      shoppingStorage.ts
+   store/
+      hooks.ts
+      store.integration.test.ts
+      store.ts
+   types/
+      shopping.ts
+   utils/
+      toast.ts
+.gitignore
+AGENTS.md
+app.json
+eas.json
+eslint.config.js
+package-lock.json
+package.json
+README.md
+tsconfig.json
 ```
+
+## Getting Started
+
+### Download APK
+
+Install Notify on your Android device using the APK from the Expo build page:
+
+[Google Drive](https://drive.google.com/file/d/1IgrzxtU-epc1i8kNX34sNYzRPIbPVVu2/view?usp=sharing)
+
+Open the link, download the APK and install it on your Android device.
+
+Note: Android may request permission to install an application from outside the Google Play Store.
 
 ## Data Persistence
 
